@@ -9,7 +9,7 @@ export function useGallery() {
     queryFn: async (): Promise<GalleryItem[]> => {
       const { data, error } = await supabase.from("gallery_images").select("*").order("sort_order").order("created_at");
       if (error) throw error;
-      const paths = data.filter((d) => d.storage_path).map((d) => d.storage_path!);
+      const paths = data.flatMap((d) => d.storage_path ? [d.storage_path] : []);
       const signed: Record<string, string> = {};
       if (paths.length) {
         const { data: urls } = await supabase.storage.from("gallery").createSignedUrls(paths, 60 * 60 * 24 * 7);

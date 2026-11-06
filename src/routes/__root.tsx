@@ -8,8 +8,14 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
+import type { User } from '@supabase/supabase-js';
+import { supabase } from '@/integrations/supabase/client';
+import { AuthContext } from '@/hooks/use-auth';
+import { Header } from '@/components/site/Header';
+import { Footer, WhatsAppFloat } from '@/components/site/Footer';
+import { Toaster } from '@/components/ui/sonner';
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -78,16 +84,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
+      { title: "Gentil — Barbearia em Itu" },
+      { name: "description", content: "Tradição e cuidado masculino com Gentil de Jesus Nunes em Itu." },
       { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:title", content: "Gentil — Barbearia em Itu" },
+      { property: "og:description", content: "Tradição e cuidado masculino com Gentil de Jesus Nunes em Itu." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" },
       {
         rel: "stylesheet",
         href: appCss,
@@ -117,11 +124,31 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-
+  const router = useRouter();
+  const [user, setUser] = useState<User|null>(null);
+  const [ready, setReady] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
+  useEffect(() => {
+    async function refresh() {
+      const { data } = await supabase.auth.getUser();
+      setUser(data.user); setReady(true);
+      if (data.user) {
+        const r = await supabase.rpc('has_role', {_user_id:data.user.id,_role:'admin'});
+        setIsAdmin(r.data === true);
+      } else setIsAdmin(false);
+    }
+    const { data } = supabase.auth.onAuthStateChange((event) => {
+      if (!['SIGNED_IN','SIGNED_OUT','USER_UPDATED'].includes(event)) return;
+      setTimeout(() => { refresh(); router.invalidate(); if(event !== 'SIGNED_OUT') queryClient.invalidateQueries(); }, 0);
+    });
+    refresh();
+    return () => data.subscription.unsubscribe();
+  }, [router, queryClient]);
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <AuthContext.Provider value={{user,ready,isAdmin}}>
+        <Header /><main><Outlet /></main><Footer /><WhatsAppFloat /><Toaster />
+      </AuthContext.Provider>
     </QueryClientProvider>
   );
 }
