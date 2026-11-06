@@ -1,24 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import {createFileRoute,Link} from '@tanstack/react-router';
+import {ArrowUpRight,Scissors,Award,MapPin} from 'lucide-react';
+import {Button} from '@/components/ui/button';
+import {Services,Professional,Gallery,Location} from '@/components/site/PublicSections';
+import {pageHead} from '@/lib/head';
+import {SITE} from '@/lib/site';
+import portrait from '@/assets/gentil.jpg.asset.json';
+export const Route=createFileRoute('/')({head:()=>pageHead('Gentil — Tradição no cuidado masculino','Barbearia Gentil em Itu. 30 anos de experiência em cortes masculinos e barba. Agende seu horário online.'),component:Home});
+function Home(){return <><section className="relative min-h-[650px] overflow-hidden border-b border-border"><img src={portrait.url} alt="Gentil de Jesus Nunes em sua barbearia" className="absolute right-0 top-0 h-full w-full object-cover object-[center_30%] md:w-3/5"/><div className="absolute inset-0 bg-background/75 md:bg-background/40"/><div className="relative mx-auto max-w-6xl px-5 py-24 md:py-28"><p className="eyebrow mb-6">Barbearia tradicional · Itu, São Paulo</p><h1 className="font-display text-7xl font-medium leading-none md:text-8xl">Gentil<span className="block mt-4 text-3xl italic text-primary md:text-4xl">Tradição que se renova.</span></h1><div className="my-8 h-px w-20 bg-primary"/><p className="max-w-md text-lg leading-8 text-foreground/85">30 anos de experiência. O cuidado de sempre.<br/>Um atendimento dedicado ao seu melhor estilo.</p><p className="mt-5 font-display text-xl italic text-muted-foreground">“{SITE.slogan}”</p><div className="mt-9 flex flex-wrap gap-3"><Button asChild className="h-12 px-6"><Link to="/agendar">Agendar horário <ArrowUpRight size={17}/></Link></Button><Button asChild variant="outline" className="h-12 px-6"><Link to="/servicos">Conheça nossos serviços</Link></Button></div></div></section><div className="border-b border-border"><div className="mx-auto grid max-w-6xl grid-cols-1 gap-5 px-5 py-7 sm:grid-cols-3">{[[Award,'30 anos de experiência'],[Scissors,'Cuidado em cada detalhe'],[MapPin,'Novo Centro · Itu']].map(([Icon,t])=>{const I=Icon as typeof Award;return <div key={String(t)} className="flex items-center justify-center gap-3 text-sm uppercase tracking-widest"><I size={21} className="text-primary"/>{String(t)}</div>})}</div></div><Services/><Professional/><Gallery limit={4}/><Location/></>}

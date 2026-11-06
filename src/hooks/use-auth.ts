@@ -1,33 +1,4 @@
-import { useEffect, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import type { Session } from "@supabase/supabase-js";
-import { supabase } from "@/integrations/supabase/client";
-
-export function useAuth() {
-  const [session, setSession] = useState<Session | null>(null);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((_e, s) => {
-      setSession(s);
-      setReady(true);
-    });
-    supabase.auth.getSession().then(({ data }) => {
-      setSession(data.session);
-      setReady(true);
-    });
-    return () => data.subscription.unsubscribe();
-  }, []);
-
-  const userId = session?.user.id;
-  const { data: isAdmin = false } = useQuery({
-    queryKey: ["is-admin", userId],
-    enabled: !!userId,
-    queryFn: async () => {
-      const { data } = await supabase.rpc("has_role", { _user_id: userId!, _role: "admin" });
-      return !!data;
-    },
-  });
-
-  return { session, user: session?.user ?? null, ready, isAdmin };
-}
+import { createContext, useContext } from 'react';
+import type { User } from '@supabase/supabase-js';
+export const AuthContext = createContext<{user:User|null;ready:boolean;isAdmin:boolean}>({user:null,ready:false,isAdmin:false});
+export const useAuth = () => useContext(AuthContext);
