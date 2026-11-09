@@ -65,7 +65,8 @@ export function startOfMonthKey(dateKey: string) {
   return `${dateKey.slice(0, 8)}01`;
 }
 export function nextMonthKey(dateKey: string) {
-  const [y, m] = dateKey.split("-").map(Number);
+  const y = Number(dateKey.slice(0,4));
+  const m = Number(dateKey.slice(5,7));
   return m === 12 ? `${y + 1}-01-01` : `${y}-${String(m + 1).padStart(2, "0")}-01`;
 }
 export function durationLabel(min: number) {

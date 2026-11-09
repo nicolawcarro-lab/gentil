@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep public content routes separate from the authenticated subtree; private data writes use database RPCs with caller checks and RLS.
+- Booking and loyalty/payment transitions are transactional PostgreSQL functions; preserve historical appointment-service snapshots.
+- Auth state is supplied by one root subscriber; components consume AuthContext rather than registering competing listeners.
+- Uploaded institutional photos use CDN pointers; administrator gallery uploads use private storage with signed display URLs.
