@@ -36,14 +36,14 @@ export function Header() {
         <Link to="/" aria-label="Gentil — início" onClick={() => setOpen(false)}>
           <Logo />
         </Link>
-        <nav className="hidden items-center gap-7 lg:flex">
+        <nav className="hidden items-center gap-4 xl:flex">
           {NAV.map((n) => (
             <Link key={n.to} to={n.to} className="text-sm uppercase tracking-[0.15em] text-muted-foreground transition-colors hover:text-primary" activeProps={{ className: "text-primary" }} activeOptions={{ exact: true }}>
               {n.label}
             </Link>
           ))}
         </nav>
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="hidden items-center gap-2 xl:flex">
           <a href={SITE.instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram" className="p-2 text-muted-foreground hover:text-primary">
             <Instagram className="h-5 w-5" />
           </a>
@@ -60,12 +60,12 @@ export function Header() {
           )}
           <Button asChild><Link to="/agendar">Agendar horário</Link></Button>
         </div>
-        <button className="p-2 lg:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Fechar menu" : "Abrir menu"}>
+        <button className="p-2 xl:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Fechar menu" : "Abrir menu"}>
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </div>
       {open && (
-        <div className="border-t border-border bg-background lg:hidden">
+        <div className="border-t border-border bg-background xl:hidden">
           <nav className="mx-auto flex max-w-6xl flex-col px-4 py-4">
             {NAV.map((n) => (
               <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="border-b border-border/50 py-3 text-base uppercase tracking-[0.12em] text-muted-foreground" activeProps={{ className: "text-primary" }} activeOptions={{ exact: true }}>
