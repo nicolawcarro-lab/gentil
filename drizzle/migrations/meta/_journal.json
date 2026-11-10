@@ -15,6 +15,13 @@
       "when": 1793844258324,
       "tag": "0001_gallery_storage_policies",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794269173364,
+      "tag": "0002_harden_schedule_loyalty",
+      "breakpoints": true
     }
   ]
 }
