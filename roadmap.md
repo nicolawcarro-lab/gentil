@@ -1,7 +1,8 @@
 # Gentil
-- [ ] Retomar e concluir páginas institucionais com fotos reais.
-- [ ] Cadastro, recuperação de senha, conta privada e permissões administrativas.
-- [ ] Agendamento persistente e validação de disponibilidade.
-- [ ] Painel: agenda, bloqueios, serviços, clientes, galeria, pagamentos e relatórios.
-- [ ] Revisar regras de fidelidade e concorrência; testar fluxos e celular.
-- [ ] Definir acesso administrativo do Gentil (aguarda identificação da conta).
+- [x] Retomar e concluir páginas institucionais com fotos reais.
+- [x] Telas de cadastro, recuperação, conta e permissões implementadas.
+- [x] Agendamento persistente e validação de disponibilidade.
+- [x] Painel: agenda, bloqueios, serviços, clientes, galeria, pagamentos e relatórios.
+- [x] Reserva real, pagamento, dez visitas, recompensa, concorrência, bloqueios, logout e celular verificados.
+- [ ] Confirmar cadastro/login por senha e recuperação via e-mail: aguarda validação do link recebido na caixa de e-mail; sessão de testes foi autenticada pelo acesso gerenciado.
+- [x] Acesso administrativo liberado à conta indicada.
