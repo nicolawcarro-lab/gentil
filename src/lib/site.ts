@@ -35,7 +35,7 @@ export function fmtShortDate(iso: string | Date) {
   return fmtDate(iso, { day: "2-digit", month: "2-digit", year: "numeric" });
 }
 export function fmtTime(iso: string | Date) {
-  return new Intl.DateTimeFormat("pt-BR", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+  return new Intl.DateTimeFormat("pt-BR", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso));
 }
 /** yyyy-mm-dd of an instant in São Paulo */
 export function spDateKey(d: string | Date = new Date()) {
@@ -106,4 +106,21 @@ export function priceAfterDiscount(price: number, discount: number) {
 export function errMsg(e: unknown) {
   if (e && typeof e === "object" && "message" in e) return String((e as { message: string }).message);
   return "Ocorreu um erro. Tente novamente.";
+}
+
+export const signedInHome = (isAdmin: boolean) => isAdmin ? '/admin' as const : '/minha-conta' as const;
+export const canBook = (isAdmin: boolean) => !isAdmin;
+
+export function displayDateKey(value: string) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) ? value.split('-').reverse().join('/') : '';
+}
+export function parsePortugueseDate(value: string) {
+  if (!/^\d{2}\/\d{2}\/\d{4}$/.test(value)) return '';
+  const [day, month, year] = value.split('/');
+  const key = `${year}-${month}-${day}`;
+  const date = new Date(`${key}T12:00:00Z`);
+  return Number(year) >= 1 && !Number.isNaN(date.getTime()) && date.toISOString().slice(0,10) === key ? key : '';
+}
+export function parse24HourTime(value: string) {
+  return /^([01]\d|2[0-3]):[0-5]\d$/.test(value) ? value : '';
 }

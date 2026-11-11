@@ -18,6 +18,7 @@ import { Footer, WhatsAppFloat } from '@/components/site/Footer';
 import { Toaster } from '@/components/ui/sonner';
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { signedInHome } from '@/lib/site';
 
 function NotFoundComponent() {
   return (
@@ -110,7 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
         <HeadContent />
       </head>
@@ -129,17 +130,19 @@ function RootComponent() {
   const [ready, setReady] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   useEffect(() => {
-    async function refresh() {
+    async function refresh(afterSignIn = false) {
       const { data } = await supabase.auth.getUser();
-      setUser(data.user); setReady(true);
+      setUser(data.user);
       if (data.user) {
         const r = await supabase.rpc('has_role', {_user_id:data.user.id,_role:'admin'});
         setIsAdmin(r.data === true);
+         if (afterSignIn && router.state.location.pathname === '/auth') await router.navigate({to: signedInHome(r.data === true), replace: true});
       } else setIsAdmin(false);
+       setReady(true);
     }
     const { data } = supabase.auth.onAuthStateChange((event) => {
       if (!['SIGNED_IN','SIGNED_OUT','USER_UPDATED'].includes(event)) return;
-      setTimeout(() => { refresh(); router.invalidate(); if(event !== 'SIGNED_OUT') queryClient.invalidateQueries(); }, 0);
+      setTimeout(() => { refresh(event === 'SIGNED_IN'); router.invalidate(); if(event !== 'SIGNED_OUT') queryClient.invalidateQueries(); }, 0);
     });
     refresh();
     return () => data.subscription.unsubscribe();

@@ -33,7 +33,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/60 bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-20 max-w-6xl items-center justify-between px-4">
-        <Link to="/" aria-label="Gentil — início" onClick={() => setOpen(false)}>
+        <Link to={isAdmin ? "/admin" : "/"} aria-label={isAdmin ? "Gentil — painel" : "Gentil — início"} onClick={() => setOpen(false)}>
           <Logo />
         </Link>
         <nav className="hidden items-center gap-4 xl:flex">
@@ -52,13 +52,13 @@ export function Header() {
           )}
           {user ? (
             <>
-              <Button asChild variant="ghost" size="sm"><Link to="/minha-conta"><User className="h-4 w-4" />Minha conta</Link></Button>
+              {!isAdmin && <Button asChild variant="ghost" size="sm"><Link to="/minha-conta"><User className="h-4 w-4" />Minha conta</Link></Button>}
               <Button variant="ghost" size="icon" onClick={signOut} aria-label="Sair"><LogOut className="h-4 w-4" /></Button>
             </>
           ) : (
             <Button asChild variant="ghost" size="sm"><Link to="/auth"><User className="h-4 w-4" />Entrar</Link></Button>
           )}
-          <Button asChild><Link to="/agendar">Agendar horário</Link></Button>
+          {!isAdmin && <Button asChild><Link to="/agendar">Agendar horário</Link></Button>}
         </div>
         <button className="p-2 xl:hidden" onClick={() => setOpen(!open)} aria-label={open ? "Fechar menu" : "Abrir menu"}>
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -75,14 +75,14 @@ export function Header() {
             {isAdmin && <Link to="/admin" onClick={() => setOpen(false)} className="border-b border-border/50 py-3 uppercase tracking-[0.12em] text-muted-foreground">Painel administrativo</Link>}
             {user ? (
               <>
-                <Link to="/minha-conta" onClick={() => setOpen(false)} className="border-b border-border/50 py-3 uppercase tracking-[0.12em] text-muted-foreground">Minha conta</Link>
+                {!isAdmin && <Link to="/minha-conta" onClick={() => setOpen(false)} className="border-b border-border/50 py-3 uppercase tracking-[0.12em] text-muted-foreground">Minha conta</Link>}
                 <button onClick={signOut} className="border-b border-border/50 py-3 text-left uppercase tracking-[0.12em] text-muted-foreground">Sair</button>
               </>
             ) : (
               <Link to="/auth" onClick={() => setOpen(false)} className="border-b border-border/50 py-3 uppercase tracking-[0.12em] text-muted-foreground">Entrar / Criar conta</Link>
             )}
             <div className="mt-4 flex items-center gap-3">
-              <Button asChild className="h-12 flex-1"><Link to="/agendar" onClick={() => setOpen(false)}>Agendar horário</Link></Button>
+              {!isAdmin && <Button asChild className="h-12 flex-1"><Link to="/agendar" onClick={() => setOpen(false)}>Agendar horário</Link></Button>}
               <a href={SITE.instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram" className="flex h-12 w-12 items-center justify-center border border-border text-primary">
                 <Instagram className="h-5 w-5" />
               </a>

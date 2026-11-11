@@ -3,7 +3,10 @@ import { Instagram, MapPin, MessageCircle } from "lucide-react";
 import { Logo } from "./Logo";
 import { HOURS, SITE, whatsappLink } from "@/lib/site";
 
+import { useAuth } from "@/hooks/use-auth";
+
 export function Footer() {
+  const { isAdmin } = useAuth();
   return (
     <footer className="mt-24 border-t border-border bg-card">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-4">
@@ -33,7 +36,7 @@ export function Footer() {
             <li><Link to="/profissional" className="hover:text-primary">Profissional</Link></li>
             <li><Link to="/galeria" className="hover:text-primary">Galeria</Link></li>
             <li><Link to="/localizacao" className="hover:text-primary">Localização</Link></li>
-            <li><Link to="/agendar" className="hover:text-primary">Agendar horário</Link></li>
+            <li><Link to={isAdmin ? "/admin" : "/agendar"} className="hover:text-primary">{isAdmin ? "Painel administrativo" : "Agendar horário"}</Link></li>
             <li><Link to="/privacidade" className="hover:text-primary">Política de privacidade</Link></li>
           </ul>
         </div>

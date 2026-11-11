@@ -13,3 +13,5 @@
 - Booking and loyalty/payment transitions are transactional PostgreSQL functions; preserve historical appointment-service snapshots.
 - Auth state is supplied by one root subscriber; components consume AuthContext rather than registering competing listeners.
 - Uploaded institutional photos use CDN pointers; administrator gallery uploads use private storage with signed display URLs.
+- Resolve signed-in destinations from verified roles; administrative accounts cannot use customer booking, enforced again in the transactional booking RPC.
+- Date/time inputs display explicit Portuguese text formats and submit normalized ISO dates and 24-hour times to avoid browser-locale dependence.
