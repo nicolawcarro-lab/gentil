@@ -1,4 +1,7 @@
 # Gentil
+- [ ] Substituir a foto do Gentil pela nova imagem anexada.
+- [ ] Direcionar administrador ao painel e impedir reservas como cliente.
+- [ ] Padronizar datas e horários em português e verificar os fluxos afetados.
 - [x] Retomar e concluir páginas institucionais com fotos reais.
 - [x] Telas de cadastro, recuperação, conta e permissões implementadas.
 - [x] Agendamento persistente e validação de disponibilidade.
