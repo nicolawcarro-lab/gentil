@@ -15,3 +15,5 @@
 - Uploaded institutional photos use CDN pointers; administrator gallery uploads use private storage and a same-origin image route that serves only paths registered in the public gallery.
 - Resolve signed-in destinations from verified roles; administrative accounts cannot use customer booking, enforced again in the transactional booking RPC.
 - Date/time inputs display explicit Portuguese text formats and submit normalized ISO dates and 24-hour times to avoid browser-locale dependence.
+
+- GitHub Pages deploys only the static redirect in `github-pages/` via `.github/workflows/github-pages.yml`; Pages cannot run the app server/backend, so the real app stays on Lovable hosting.
