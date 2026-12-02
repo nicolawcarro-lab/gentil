@@ -9,15 +9,10 @@ export function useGallery() {
     queryFn: async (): Promise<GalleryItem[]> => {
       const { data, error } = await supabase.from("gallery_images").select("*").order("sort_order").order("created_at");
       if (error) throw error;
-      const paths = data.flatMap((d) => d.storage_path ? [d.storage_path] : []);
-      const signed: Record<string, string> = {};
-      if (paths.length) {
-        const { data: urls } = await supabase.storage.from("gallery").createSignedUrls(paths, 60 * 60 * 24 * 7);
-        urls?.forEach((u) => {
-          if (u.path && u.signedUrl) signed[u.path] = u.signedUrl;
-        });
-      }
-      return data.map((d) => ({ ...d, src: d.storage_path ? signed[d.storage_path] ?? "" : d.image_url }));
+      return data.map((d) => ({
+        ...d,
+        src: d.storage_path ? `/foto-galeria/${encodeURIComponent(d.storage_path)}` : d.image_url,
+      }));
     },
   });
 }

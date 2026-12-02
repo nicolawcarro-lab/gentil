@@ -36,6 +36,13 @@
       "when": 1794362373201,
       "tag": "0004_prevent_admin_customer_booking",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796232904950,
+      "tag": "0005_restrict_gallery_object_reads",
+      "breakpoints": true
     }
   ]
 }

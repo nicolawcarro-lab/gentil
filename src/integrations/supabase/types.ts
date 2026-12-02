@@ -24,6 +24,7 @@ export type Database = {
           service_id: string | null
           service_name: string
         }
+        ComputedFields: never
         Insert: {
           appointment_id: string
           duration_minutes: number
@@ -71,6 +72,7 @@ export type Database = {
           total_price: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
@@ -112,6 +114,7 @@ export type Database = {
           sort_order: number
           storage_path: string | null
         }
+        ComputedFields: never
         Insert: {
           caption?: string
           created_at?: string
@@ -138,6 +141,7 @@ export type Database = {
           reward_id: string
           used_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           appointment_id: string
@@ -179,6 +183,7 @@ export type Database = {
           status: Database["public"]["Enums"]["reward_status"]
           used_at: string | null
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           client_id: string
@@ -218,6 +223,7 @@ export type Database = {
           received_at: string
           reward_id: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_received: number
           appointment_id: string
@@ -265,6 +271,7 @@ export type Database = {
           updated_at: string
           whatsapp: string
         }
+        ComputedFields: never
         Insert: {
           age: number
           created_at?: string
@@ -294,6 +301,7 @@ export type Database = {
           reason: string
           start_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           end_at: string
@@ -324,6 +332,7 @@ export type Database = {
           price: number
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           archived?: boolean
@@ -354,6 +363,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -372,7 +382,7 @@ export type Database = {
     }
     Functions: {
       admin_clients: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           age: number
           completed_count: number
