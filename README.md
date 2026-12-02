@@ -1,24 +1,26 @@
-# Gentil
+# Gentil Barbearia
 
-Quero que você ative o Lovable CLoud, pois em seguida, vou mandar meu prompt para realização de meu site. E quero enviar apenas 1 prompt, de forma que você construa o Frontend e o Backend com meu prompt, deixando tudo certinho no banco de dados.
+Site institucional e sistema de agendamento da Gentil, em Itu (SP).
 
-This project was built with [Lovable](https://lovable.dev).
+## Acessar o site
 
-## Build with Lovable
+O site completo está publicado em:
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/1534a3bc-4afd-495a-8383-b7c8551ffee7).
+**https://one-prompt-site-studio.lovable.app/**
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+O endereço do GitHub Pages encaminha automaticamente para esse site. O redirecionamento é necessário porque o GitHub Pages hospeda somente páginas estáticas, enquanto o agendamento, o login, o painel administrativo e o banco de dados precisam do ambiente completo do Lovable Cloud.
 
-## Development
+## Desenvolvimento
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Este projeto utiliza React, TanStack Start e Lovable Cloud.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+bun install
+bun run dev
 ```
+
+As alterações feitas no editor do Lovable são sincronizadas com este repositório. Alterações enviadas para a branch `main` no GitHub também retornam ao Lovable.
+
+## Publicação
+
+Use o botão **Publish** no editor do Lovable para publicar alterações do site. O GitHub guarda o código e oferece o endereço de redirecionamento; não substitui a hospedagem das funções do sistema.
