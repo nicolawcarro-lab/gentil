@@ -4,11 +4,10 @@ Site institucional e sistema de agendamento da Gentil, em Itu (SP).
 
 ## Acessar o site
 
-O site completo está publicado em:
+- GitHub Pages: **https://nicolawcarro-lab.github.io/gentil/**
+- Lovable: **https://one-prompt-site-studio.lovable.app/**
 
-**https://one-prompt-site-studio.lovable.app/**
-
-O endereço do GitHub Pages encaminha automaticamente para esse site. O redirecionamento é necessário porque o GitHub Pages hospeda somente páginas estáticas, enquanto o agendamento, o login, o painel administrativo e o banco de dados precisam do ambiente completo do Lovable Cloud.
+Os dois endereços abrem o mesmo site, com agendamento, login e painel, usando o mesmo banco de dados. A versão do GitHub Pages é montada automaticamente pelo GitHub Actions a cada atualização da branch `main`.
 
 ## Desenvolvimento
 
@@ -23,4 +22,5 @@ As alterações feitas no editor do Lovable são sincronizadas com este reposit�
 
 ## Publicação
 
-Use o botão **Publish** no editor do Lovable para publicar alterações do site. O GitHub guarda o código e oferece o endereço de redirecionamento; não substitui a hospedagem das funções do sistema.
+- **Lovable:** botão **Publish** no editor.
+- **GitHub Pages:** automático pelo workflow "Publicar no GitHub Pages" (Settings → Pages → Source: GitHub Actions).

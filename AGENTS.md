@@ -16,4 +16,4 @@
 - Resolve signed-in destinations from verified roles; administrative accounts cannot use customer booking, enforced again in the transactional booking RPC.
 - Date/time inputs display explicit Portuguese text formats and submit normalized ISO dates and 24-hour times to avoid browser-locale dependence.
 
-- GitHub Pages deploys only the static redirect in `github-pages/` via `.github/workflows/github-pages.yml`; Pages cannot run the app server/backend, so the real app stays on Lovable hosting.
+- GitHub Pages serves a static SPA build of the same app under /gentil/ (`vite.gh.config.ts`, built by `.github/workflows/github-pages.yml`); keep the app free of createServerFn, use `appUrl()` for absolute links and `mediaUrl()` for same-site media, because Pages has no server and media only exists on Lovable hosting.

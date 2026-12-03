@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { mediaUrl } from "@/lib/site";
 
 export type GalleryItem = { id: string; caption: string; sort_order: number; storage_path: string | null; image_url: string; src: string };
 
@@ -11,7 +12,7 @@ export function useGallery() {
       if (error) throw error;
       return data.map((d) => ({
         ...d,
-        src: d.storage_path ? `/foto-galeria/${encodeURIComponent(d.storage_path)}` : d.image_url,
+        src: mediaUrl(d.storage_path ? `/foto-galeria/${encodeURIComponent(d.storage_path)}` : d.image_url),
       }));
     },
   });

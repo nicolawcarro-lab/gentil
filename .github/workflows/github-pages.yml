@@ -24,13 +24,27 @@ jobs:
       - name: Baixar o código
         uses: actions/checkout@v4
 
+      - name: Instalar o Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Instalar as dependências
+        run: bun install --frozen-lockfile
+
+      - name: Montar o site para o GitHub Pages
+        run: bunx vite build --config vite.gh.config.ts
+
+      - name: Preparar páginas internas
+        run: |
+          cp dist-gh/client/index.html dist-gh/client/404.html
+          touch dist-gh/client/.nojekyll
+
       - name: Configurar GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Enviar a página de entrada
+      - name: Enviar o site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: github-pages
+          path: dist-gh/client
 
       - name: Publicar
         id: deployment

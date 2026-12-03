@@ -124,3 +124,19 @@ export function parsePortugueseDate(value: string) {
 export function parse24HourTime(value: string) {
   return /^([01]\d|2[0-3]):[0-5]\d$/.test(value) ? value : '';
 }
+
+/** Published Lovable address that serves uploaded photos for copies of the site hosted elsewhere (GitHub Pages). */
+export const PUBLISHED_ORIGIN = "https://one-prompt-site-studio.lovable.app";
+
+/** True when the site is built to live under a sub-folder, as on GitHub Pages (/gentil/). */
+const HOSTED_IN_SUBFOLDER = import.meta.env.BASE_URL !== "/";
+
+/** Same-site media paths (/__l5e/..., /foto-galeria/...) only exist on Lovable hosting; point them there elsewhere. */
+export function mediaUrl(src: string) {
+  return HOSTED_IN_SUBFOLDER && src.startsWith("/") && !src.startsWith("//") ? PUBLISHED_ORIGIN + src : src;
+}
+
+/** Absolute address of a page of this site, including the sub-folder when hosted on GitHub Pages. */
+export function appUrl(path = "") {
+  return window.location.origin + import.meta.env.BASE_URL + path.replace(/^\/+/, "");
+}
